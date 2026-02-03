@@ -1,0 +1,5 @@
+[project]
+name = "cost-intelligence"
+version = "0.1.0"
+dependencies = [gi]
+[tool.uv]
