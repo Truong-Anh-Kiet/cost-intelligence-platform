@@ -162,11 +162,10 @@ streamlit_cache/
 *.h5
 *.joblib
 models/
-data/*.csv
-data/*.parquet
-
-# Docs
-docs/build/
+data/
+docs/
+logs/
+tests/
 
 # Custom for our project
 .DS_Store  # Mac OS
