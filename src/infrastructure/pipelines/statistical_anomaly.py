@@ -26,6 +26,7 @@ def statistical_anomaly_detection():
         PLOTS_DIR.mkdir(exist_ok=True)
         ANOMALY_DIR.mkdir(exist_ok=True)
 
+        # Z-score and IQR on Variance_Percent
         df['z_score_variance'] = stats.zscore(df['Variance_Percent'])
         Q1 = df['Variance_Percent'].quantile(0.25)
         Q3 = df['Variance_Percent'].quantile(0.75)
@@ -50,19 +51,19 @@ def statistical_anomaly_detection():
 
         df['severity'] = df.apply(severity, axis=1)
 
+        # Save flagged
         flagged_df = df[df['anomaly_flag']]
         flagged_file = ANOMALY_DIR / f"statistical_anomalies_{
             datetime.now().strftime('%Y%m%d')
         }.csv"
-
         flagged_df.to_csv(flagged_file, index=False)
-
         logger.info("Statistical anomalies flagged:" \
                     f"{len(flagged_df)} rows ({len(flagged_df)/len(df)*100:.2f}% data)")
         logger.info("Top departments with anomalies:" \
                     f"\n{flagged_df['Department'].value_counts().head()}")
         logger.info(f"Flagged anomalies saved to {flagged_file}")
 
+        # Plot Variance % with red anomalies
         plt.figure()
         sns.lineplot(data=df, x='Month', y='Variance_Percent',
                      hue='Department', marker='o', alpha=0.6)
